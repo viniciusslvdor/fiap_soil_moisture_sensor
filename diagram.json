@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "author": "FarmTech Solutions",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -124.8, "left": 264.04, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -115.3,
+      "left": 137.9,
+      "rotate": 90,
+      "attrs": { "color": "blue", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": -38.5,
+      "left": 137.9,
+      "rotate": 90,
+      "attrs": { "color": "yellow", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn3",
+      "top": 38.3,
+      "left": 137.9,
+      "rotate": 90,
+      "attrs": { "color": "red", "xray": "1" }
+    },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr1", "top": -246.4, "left": 68, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": 96.3, "left": 292.2, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 201.8, "left": 412.8, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_rain",
+      "top": -41.8,
+      "left": 528,
+      "attrs": { "color": "gray", "label": "PREV CHUVA" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_status",
+      "top": -262.8,
+      "left": 426.2,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "res_status",
+      "top": -206.95,
+      "left": 373,
+      "rotate": 180,
+      "attrs": { "value": "330" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledP",
+      "top": -58.4,
+      "left": 49.4,
+      "rotate": 270,
+      "attrs": { "color": "yellow" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "resP",
+      "top": -34.15,
+      "left": 94.6,
+      "rotate": 180,
+      "attrs": { "value": "22" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -135.2,
+      "left": 49.4,
+      "rotate": 270,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -111.25,
+      "left": 96,
+      "attrs": { "value": "22" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 18.4,
+      "left": 49.4,
+      "rotate": 270,
+      "attrs": { "color": "red" }
+    },
+    { "type": "wokwi-resistor", "id": "r2", "top": 42.35, "left": 96, "attrs": { "value": "22" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "ldr1:GND", "esp:GND.2", "black", [ "h0" ] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "h-57.6", "v-345.6" ] ],
+    [ "dht1:GND", "esp:GND.2", "black", [ "h57.6", "v-345.6" ] ],
+    [ "dht1:SDA", "esp:4", "green", [ "h67.3", "v-230.4" ] ],
+    [ "relay1:VCC", "esp:3V3", "red", [ "h-163.2", "v-316.8" ] ],
+    [ "relay1:GND", "esp:GND.2", "black", [ "h-9.6", "v-394" ] ],
+    [ "relay1:IN", "esp:25", "green", [ "h-182.4", "v-259.4" ] ],
+    [ "ldr1:AO", "esp:35", "green", [ "h19.2", "v152.9" ] ],
+    [ "ldr1:VCC", "esp:GND.1", "black", [ "h0" ] ],
+    [ "btn1:1.l", "esp:GND.1", "black", [ "h86.4", "v0", "h-0.15" ] ],
+    [ "btn2:1.l", "esp:GND.1", "black", [ "h86.4", "v76.8" ] ],
+    [ "btn3:1.l", "esp:GND.1", "black", [ "v0" ] ],
+    [ "ledP:A", "btn2:2.r", "red", [ "h76.8", "v48", "h0.2" ] ],
+    [ "ledP:C", "resP:2", "black", [ "h0" ] ],
+    [ "resP:1", "btn2:1.l", "black", [ "h28.8", "v-19.2" ] ],
+    [ "led1:C", "r1:1", "black", [ "h0" ] ],
+    [ "r1:2", "btn1:1.l", "black", [ "h27.6", "v-28.8" ] ],
+    [ "led1:A", "btn1:2.r", "red", [ "h0" ] ],
+    [ "led2:C", "r2:1", "black", [ "h0" ] ],
+    [ "r2:2", "btn3:1.l", "black", [ "h27.6", "v-19.2" ] ],
+    [ "led2:A", "btn3:2.r", "red", [ "h0" ] ],
+    [ "btn1:2.r", "esp:14", "green", [ "v0.2", "h76.6", "v67.2" ] ],
+    [ "btn2:2.r", "esp:27", "green", [ "h47.8", "v-19" ] ],
+    [ "btn3:2.r", "esp:26", "green", [ "h57.4", "v-105.4" ] ],
+    [ "btn_rain:1.l", "esp:GND.1", "black", [ "v48", "h-259.35" ] ],
+    [ "btn_rain:2.r", "esp:33", "orange", [ "v-38.2", "h-413.15" ] ],
+    [ "led_status:A", "esp:32", "green", [ "v9.6", "h-201.6", "v172.8" ] ],
+    [ "led_status:C", "res_status:1", "black", [ "h0.4", "v17.8" ] ],
+    [ "res_status:2", "esp:GND.3", "black", [ "h-18", "v163.2" ] ]
+  ],
+  "dependencies": {}
+}
