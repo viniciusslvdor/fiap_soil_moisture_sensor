@@ -92,7 +92,3 @@ Siga os passos abaixo para demonstrar a integração completa.
 2.  Se o Python retornar `CODIGO: 0`:
     * Solte o botão "PREV CHUVA".
     * Resultado: O sistema retomará a verificação normal de umidade e ligará a irrigação novamente, se necessário.
-
-## Video do Funcionamento do Projeto
-
-[https://www.youtube.com/watch?v=_xT769SWO-Y](https://www.youtube.com/watch?v=_xT769SWO-Y)
