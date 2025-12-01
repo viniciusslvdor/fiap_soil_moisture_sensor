@@ -13,9 +13,74 @@ O ESP32 toma decisões de irrigação com base em regras de precisão:
 3.  **Controle de Qualidade (NPK/pH):** A irrigação é bloqueada se nutrientes essenciais (NPK) estiverem faltando ou tem sua duração ajustada se o pH estiver fora da faixa ideal.
 4.  **Bloqueio Climático (API):** A irrigação é suspensa se houver previsão de chuva, evitando o desperdício de água e o excesso de saturação.
 
+### Monitoramento em Tempo Real
+
+- Umidade do solo (%)
+- pH do solo
+- Temperatura (°C)
+- Níveis de nutrientes (N, P, K)
+- Precipitação (mm)
+
+### Inteligência Artificial
+
+- **Modelo de Machine Learning** (Random Forest)
+- Predição de volume de irrigação necessário
+- Recomendações inteligentes de irrigação
+- Análise preditiva de rendimento de culturas
+
+### Dashboard Interativo
+
+- **Visão Geral** - Estatísticas e métricas principais
+- **Heatmaps** - Padrões temporais e correlações
+- **Análises Avançadas** - Gráficos 3D e comparações
+- **Predições ML** - Interface interativa para recomendações
+
+### Banco de Dados
+
+- Armazenamento em **SQLite**
+- Histórico completo de leituras
+- Suporte para múltiplas culturas (Soja, Arroz, Milho)
+---
+
 ## 2. Estrutura do Repositório
 
 ```bash
+fiap-soil-moisture-sensor/
+├── data/
+│   └── farmtech.db              # Banco SQLite
+│
+├── notebooks/
+│   ├── ml_model_training.ipynb  # Treinamento do modelo ML
+│   └── data_analysis.ipynb      # Análise exploratória
+│
+├── src/
+│   │ 
+│   ├── database/
+│   │   ├── generate_data.py      # Gerador de dados ficticios
+│   │   ├── view_data.py          # Visualizador de dados
+│   │   └── schema.sql            # Schema do banco de dados
+│   │ 
+│   ├── models/
+│   │   ├── irrigation_model.pkl  # Modelo treinado
+│   │   ├── scaler.pkl            # Scaler de normalização
+│   │   ├── features.pkl          # Features do modelo
+│   │   └── metrics.json          # Métricas de avaliação
+│   │
+│   ├── streamlit/
+│   │   ├── app.py                # Página principal
+│   │   └── pages/
+│   │       ├── dashboard.py     # Dashboard principal
+│   │       ├── predictions.py   # Sistema de predições
+│   │       └── analysis.py      # Análises avançadas
+│   │
+│   ├── sensor.ino          # Lógica do sensor
+│   └── weather_fetcher.py  # Consumo da API de clima
+│
+├── diagram.json            # Diagrama completo do sensor (Formato Wokwi)
+├── platformio.toml         # Definição do compilador Arduino + Libs
+├── pyproject.toml          # Definição do projeto poetry
+└── README.md               # Documentação base
+
 projeto/
 ├── docs/                   # Documentação do projeto
 ├── src/                    # Código fonte
@@ -92,3 +157,19 @@ Siga os passos abaixo para demonstrar a integração completa.
 2.  Se o Python retornar `CODIGO: 0`:
     * Solte o botão "PREV CHUVA".
     * Resultado: O sistema retomará a verificação normal de umidade e ligará a irrigação novamente, se necessário.
+
+### 5.5 Gera os dados simulados
+```python3
+python src/database/generate_data.py
+```
+
+### 5.6 Treine o modelo de ML
+abra e execute o notebook:
+```
+jupyter notebook notebooks/ml_model_training.ipynb
+```
+
+### 5.7 Execução do Site para análise
+```
+poetry run streamlit run src/streamlit/app.py
+```

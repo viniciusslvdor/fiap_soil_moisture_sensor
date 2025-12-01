@@ -13,3 +13,8 @@ venv/
 poetry.lock
 
 .env
+
+src/models/
+src/ml/
+
+data/
